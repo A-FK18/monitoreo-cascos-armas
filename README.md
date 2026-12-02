@@ -1,1 +1,1 @@
-# monitoreo-cascos-armas.
+# monitoreo-cascos-armas
