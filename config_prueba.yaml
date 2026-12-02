@@ -1,0 +1,119 @@
+paths:
+  videos: data/videos
+  resultados: data/resultados
+  runs: data/runs
+  datasets: data/datasets
+models:
+  casco: data/modelos_prueba/casco_best.pt
+  armas: data/modelos_prueba/armas_best.pt
+  coco: yolov8n.pt
+  pose: yolov8n-pose.pt
+  epochs: 40
+  imgsz: 640
+  device: auto
+training:
+  workspace: fabrs-workspace
+  projects:
+    casco: motorcycle-helmet-q0wmd-322rt
+    armas: weapon-detection-e6otc-zgfzh
+  api_key_env: ROBOFLOW_API_KEY
+  base_model: yolov8n.pt
+  batch: 8
+  patience: 15
+  seed: 0
+  plots: true
+detection:
+  conf_coco: 0.35
+  conf_pose: 0.35
+  conf_casco: 0.25
+  conf_armas: 0.4
+  moto_class_id: 3
+  nms_iou: 0.45
+  helmet_with:
+  - helmet
+  - casco
+  - with helmet
+  - con casco
+  - helmet on
+  - safe
+  helmet_without:
+  - no helmet
+  - sin casco
+  - without helmet
+  - none
+  - no helmet on
+  - unsafe
+  weapon_melee:
+  - knife
+  - cuchillo
+  - machete
+  - bat
+  - baton
+  - sword
+  - blanca
+  - arma blanca
+  - stick
+  - palo
+  - hammer
+  - martillo
+  - axe
+  - hacha
+  weapon_firearm:
+  - gun
+  - pistol
+  - rifle
+  - revolver
+  - firearm
+  - arma de fuego
+  - pistola
+  - fusil
+  - shotgun
+  - ak47
+  - weapon_gun
+  - escopeta
+  weapon_ignore:
+  - '0'
+  - person
+  - persona
+  - background
+  - nothing
+  - fondo
+  helmet_require_person: true
+  weapon_require_person: true
+  head_roi_scale: 1.7
+  min_head_conf: 0.35
+  min_match_iou: 0.12
+  hand_match_dist: 0.45
+aggression:
+  enabled: true
+  min_person_conf: 0.35
+  match_distance: 0.45
+  max_age: 0.6
+  history_seconds: 2.0
+  max_persons: 20
+  punch_speed: 1.6
+  kick_speed: 1.4
+  proximity: 0.6
+  raised_arm: 0.12
+  min_hits: 2
+  window_seconds: 1.5
+  min_confidence: 0.55
+  cooldown: 4.0
+logging:
+  cooldown: 3.0
+  hold: 1.0
+  csv_enabled: true
+ui:
+  zoom: 1.0
+  max_zoom: 4.0
+  fps_limit: 30
+  show_skeleton: true
+  show_helmets: true
+  show_weapons: true
+  show_motos: true
+  show_aggression: true
+  show_hud: true
+camera:
+  index: 0
+  width: 640
+  height: 480

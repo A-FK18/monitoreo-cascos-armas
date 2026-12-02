@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+streamlit==1.68.0
+ultralytics==8.4.215
+torch==2.15.0+cpu
+torchvision==0.29.1+cpu
+opencv-python>=4.9.0
+numpy>=1.24.0,<3
+Pillow>=10.0.0
+PyYAML>=6.0
+python-dotenv>=1.0.0
